@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mi Perlita ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#F2ECE2,#D8CBB3,#9C7A4F);
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+    transition:0.4s;
+}
+
+body.dark{
+    background: linear-gradient(135deg,#1e1e1e,#3a3a3a);
+}
+
+header{
+    padding:40px 20px;
+}
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:3.5em;
+    margin-bottom:10px;
+}
+
+.section{
+    padding:60px 20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+video{
+    width:90%;
+    max-width:600px;
+    border-radius:20px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.4);
+}
+
+.carousel{
+    position: relative;
+    width: 300px;
+    height: 520px;
+    margin: 40px auto;
+    display: block;
+}
+
+.carousel img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    position:absolute;
+    left:0;
+    top:0;
+    opacity:0;
+    transition:1s;
+}
+
+.carousel img.active{
+    opacity:1;
+}
+
+.controls{
+    margin-top:10px;
+}
+
+button{
+    padding:10px 18px;
+    border:none;
+    border-radius:25px;
+    margin:5px;
+    cursor:pointer;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.primary{
+    background:white;
+    color:#ff4b6e;
+}
+
+.primary:hover{
+    background:#ffe3ea;
+}
+
+.dark-toggle{
+    position:fixed;
+    top:20px;
+    right:20px;
+}
+
+.letter{
+    max-width:600px;
+    margin:30px auto;
+    background:white;
+    color:#333;
+    padding:25px;
+    border-radius:20px;
+    display:none;
+    animation:fadeIn 1s ease;
+}
+
+footer{
+    padding:20px;
+    font-size:0.9em;
+    opacity:0.8;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+/* corazones */
+.heart{
+    position:fixed;
+    bottom:-10px;
+    font-size:20px;
+    animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(-100vh);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<button class="dark-toggle primary" onclick="toggleDark()">🌙</button>
+
+<header>
+    <h1>Para Ti, Mi Perlita ❤️</h1>
+    <p>Una pequeña parte de lo que siento por ti.</p>
+</header>
+
+<section class="section">
+    <h2>Un mensaje para ti 🎬</h2>
+    <div style="max-width:700px; margin:auto;">
+<video controls width="400">
+  <source src="video.mp4" type="video/mp4">
+</video>
+</div>
+</section>
+
+<section class="section">
+    <h2>Nuestros Momentos ✨</h2>
+
+    <div class="carousel">
+        <img src="foto1.jpeg" class="active">
+        <img src="foto2.jpeg">
+        <img src="foto3.jpeg">
+    </div>
+
+    <div class="controls">
+        <button class="primary" onclick="prevSlide()">⟨</button>
+        <button class="primary" onclick="nextSlide()">⟩</button>
+    </div>
+</section>
+
+<section class="section">
+    <button class="primary" onclick="showLetter()">💌 Botón para leer lo que siento</button>
+
+    <div class="letter" id="letter">
+        <h3>Mi Perlita...</h3>
+        <p>
+        Desde que llegaste a mi vida todo cambió.  
+        Me haces sentir tranquilidad, ilusión y algo que nunca había sentido antes.  
+        Gracias por tratarme bonito, por tu ternura y por permitirme estar cerca de ti.
+        </p>
+        <p>
+        Si algún día dudas de lo que siento, vuelve aquí y recuerda:  
+        eres alguien muy especial para mí.
+        </p>
+    </div>
+</section>
+
+<footer>
+    Hecho con amor ❤️ por alguien que te ama mucho.
+</footer>
+
+<audio id="bgMusic" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const slides = document.querySelectorAll('.carousel img');
+let current = 0;
+
+function showSlide(index){
+    slides.forEach(s=>s.classList.remove('active'));
+    slides[index].classList.add('active');
+}
+
+function nextSlide(){
+    current = (current+1)%slides.length;
+    showSlide(current);
+}
+
+function prevSlide(){
+    current = (current-1+slides.length)%slides.length;
+    showSlide(current);
+}
+
+setInterval(nextSlide,4000);
+
+function showLetter(){
+    document.getElementById('letter').style.display='block';
+}
+
+function toggleDark(){
+    document.body.classList.toggle('dark');
+}
+
+function createHeart(){
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML='❤️';
+    heart.style.left=Math.random()*100+'vw';
+    heart.style.fontSize=(Math.random()*20+10)+'px';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,800);
+</script>
+
+</body>
+</html>
